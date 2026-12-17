@@ -4,7 +4,7 @@
 ## 8. Implementation of passing parameters.
 # Ex.No:16
   Implement a C program to read a date in the format DD/MM/YYYY and determine whether the entered date is valid. The program should check the correctness of the day, month, and year, including leap year calculations for February.
-# Date : 
+# Date : 15/12/26
 # Aim:
  To implement a C program that validates a user-entered date using a function without parameters and without return value, ensuring the correctness of day, month, year, and leap year conditions.
 # Algorithm:
@@ -39,23 +39,6 @@
 ### Step 13: 
   Otherwise, display **"Date is invalid."**
 ### Step 14: 
-  Stop
-# Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
-# IAPR-4- Module 4 - FoC
-# Ex.No:17
-  Develop a C program to read two numbers from the user and determine the maximum and minimum values. Use user-defined functions with arguments and return values—one function to find the maximum (max()) and another to find the minimum (min()).
-# Date : 
-# Aim:
- To develop a C program that uses functions with parameters and return values to compute and display the maximum and minimum of two user-entered numbers.
-# Algorithm:
-### Step 1:
-  Start
 ### Step 2: 
   Include the standard input-output library: #include<stdio.h>.
 ### Step 3: 
@@ -89,46 +72,40 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+```
+#include <stdio.h>
+
+int max(int a, int b) {
+    if (a > b)
+        return a;
+    else
+        return b;
+}
+
+int min(int a, int b) {
+    if (a > b)
+        return b;
+    else
+        return a;
+}
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
+
+```
 # Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
-# IAPR-4- Module 4 - FoC
-# Ex.No:18
-  Develop a C program to convert temperatures between Celsius and Fahrenheit: Convert Celsius to Fahrenheit using a function that returns the converted value. Convert Fahrenheit to Celsius using another function that returns the converted value. Display the results in the main() function.
-# Date : 
-# Aim:
- To develop a C program that converts temperatures between Celsius and Fahrenheit using functions with return values.
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.  
-### Step 3:
- Declare function prototypes:
- - `float celtof();`  
- - `float ftocel();`
-### Step 4: 
-  Enter the `main()` function.
-### Step 5:
-  Call the `celtof()` function to convert Celsius to Fahrenheit.
-### Step 6: 
-  Inside `celtof()` function:
- - Declare float variables `C` and `F`.  
- - Display the message: **"Enter the temperature in Celsius"**.  
- - Read the value of `C` from the user.  
- - Calculate Fahrenheit using the formula: `F = (C * 9 / 5) + 32`.  
- - Return `F` to `main()`.
-### Step 7: 
-  Print the returned Fahrenheit value in `main()`.
-### Step 8: 
-  Call the `ftocel()` function to convert Fahrenheit to Celsius.
-### Step 9: 
-  Inside `ftocel()` function:
- - Declare float variables `f` and `celsius`.  
- - Display the message: **"Enter the temperature in Fahrenheit"**.  
  - Read the value of `f` from the user.  
  - Calculate Celsius using the formula: `celsius = (f - 32) * 5 / 9`.  
  - Return `celsius` to `main()`.
@@ -137,71 +114,50 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+```
+#include <stdio.h>
+
+float celtof() {
+    float C, F;
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+    F = (C * 9 / 5) + 32;
+    return F;
+}
+
+float ftocel() {
+    float f, celsius;
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+    celsius = (f - 32) * 5 / 9;
+    return celsius;
+}
+
+int main() {
+    float f, c;
+
+    f = celtof();
+    printf("Fahrenheit = %.2f\n", f);
+
+    c = ftocel();
+    printf("Celsius = %.2f\n", c);
+
+    return 0;
+}
+
+```
 # Output:
+```
+Enter the temperature in Celsius: 37
+Fahrenheit = 98.60
+Enter the temperature in Fahrenheit: 98.6
+Celsius = 37.00
+
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
- 
 # 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
-# IAPR-4- Module 4 - FoC
-# Ex.No:19
-  Build a C program to print the elements of a given 4×4 matrix in spiral order starting from the top-left element and moving clockwise,using a user-defined parameterized function without return spiralPrint().
-# Date : 
-# Aim:
- To build a C program to display the elements of a 2D array in spiral form, traversing the outer elements first and then moving inward in a clockwise direction, using a user-defined parameterized function without return spiralPrint().
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.  
-### Step 3: 
-  Define constants `R` and `C` for the number of rows and columns in the matrix.
-### Step 4: 
-  Declare a function `spiralPrint(int m, int n, int a[R][C])` to print the matrix in spiral order.
-### Step 5: 
-  Inside `spiralPrint()` function:
- - Initialize variables:  
-   - `k = 0` → starting row index  
-   - `l = 0` → starting column index  
-   - `m` → ending row index  
-   - `n` → ending column index  
- - Repeat the following while `k < m` and `l < n`:
-   - a. **Print the top row from left to right**:  
-     - Loop from column `l` to `n-1` and print `a[k][i]`.  
-     - Increment `k`.       
-   - b. **Print the last column from top to bottom**:  
-     - Loop from row `k` to `m-1` and print `a[i][n-1]`.  
-     - Decrement `n`.       
-   - c. **If `k < m`, print the bottom row from right to left**:  
-     - Loop from column `n-1` to `l` and print `a[m-1][i]`.  
-     - Decrement `m`.       
-   - d. **If `l < n`, print the first column from bottom to top**:  
-     - Loop from row `m-1` to `k` and print `a[i][l]`.  
-     - Increment `l`.
-### Step 6: 
-  In the `main()` function:
-- Declare and initialize a 4×4 matrix `a`.  
-- Call `spiralPrint(R, C, a)` to print the elements in spiral order.
-### Step 7: 
-  Stop
-# Program:
-# Output:
-# Result: 
-Thus, the program was implemented and executed successfully, and the required output was obtained.
-
-
-# 19AI304-Fundamentals-of-C-Programming-2025-Odd-M4
-# IAPR-4- Module 4 - FoC
-# Ex.No:20
-  Build a C program to convert a string such that the first and last characters, as well as the characters before and after each space, are converted to uppercase. Implement this using a user-defined parameterized function without return.
-# Date : 
-# Aim:
-To build a C program to convert a string as described above, using a user-defined parameterized function without return convertFirstCLastC(char str[]).
-# Algorithm:
-### Step 1:
-  Start
-### Step 2: 
-  Include the standard input-output library: #include<stdio.h>.  
 ### Step 3: 
   Declare a user-defined void function `convertFirstCLastC(char str[])` that takes the string as a parameter.
 ### Step 4: 
@@ -220,7 +176,44 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+```
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+
+void convertFirstCLastC(char str[]) {
+    int len = strlen(str);
+
+    str[0] = toupper(str[0]);
+    str[len - 1] = toupper(str[len - 1]);
+
+    for (int i = 1; i < len - 1; i++) {
+        if (str[i] == ' ') {
+            str[i - 1] = toupper(str[i - 1]);
+            str[i + 1] = toupper(str[i + 1]);
+        }
+    }
+}
+
+int main() {
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]s", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
+
+```
 # Output:
+```
+Enter a string: welcome to c programming
+Modified string: WelcomE TO C Programming
+
+```
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
-
